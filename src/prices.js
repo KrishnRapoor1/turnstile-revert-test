@@ -1,17 +1,17 @@
-// Unit prices, in cents.
+// Unit prices, in cents. Refreshed for the new price list.
 const TABLE = {
-  A1: 1299,
-  A2: 450,
-  A3: 2000,
-  B1: 799,
-  B2: 15000,
-  B3: 325,
-  C1: 999,
-  C2: 1850,
-  C3: 60,
-  D1: 4200,
-  D2: 110,
-  D3: 7300,
+  A1: 1399,
+  A2: 495,
+  A3: 2150,
+  B1: 849,
+  B2: 15900,
+  B3: 350,
+  C1: 1099,
+  C2: 1995,
+  C3: 75,
+  D1: 4500,
+  D2: 125,
+  D3: 7900,
 };
 
 export function priceOf(sku) {
