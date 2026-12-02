@@ -1,0 +1,32 @@
+# turnstile: enable repairs
+# Turnstile's one file. When the default branch breaks, Turnstile starts this workflow to run its
+# fix agent in your CI. No secrets needed: the agent reaches the model through Turnstile, proving
+# who it is with the run's GitHub OIDC token (hence id-token: write).
+name: Turnstile
+on:
+  repository_dispatch:
+    types: [turnstile-fix]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  fix:
+    # Turnstile only serves the agent at a release tag, so pin a tag rather than a commit.
+    uses: withturnstile/agentic-mq-fix/.github/workflows/fix.yml@v2
+    with:
+      node-version: "22"
+      config: |
+        version: 1
+        mode: enforce
+        workflows:
+          - path: .github/workflows/ci.yml
+        matching:
+          level: test
+          junit_artifacts:
+            - name: junit-*
+              job: test
+        baseline:
+          broken_threshold: 1
+        fix:
+          enabled: true
+          auto_merge_under_lines: 0
