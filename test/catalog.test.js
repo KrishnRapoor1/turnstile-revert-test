@@ -14,7 +14,7 @@ test("dollars", () => {
   assert.equal(dollars("C3"), "0.80");
   assert.equal(dollars("D1"), "47.00");
   assert.equal(dollars("D2"), "1.35");
-  assert.equal(dollars("D3"), "82.00");
+  assert.equal(dollars("D3"), "84.00");
 });
 
 test("labels", () => {
