@@ -1,0 +1,33 @@
+# turnstile: enable repairs
+# Merge this file into the default branch. Add ANTHROPIC_API_KEY as an Actions secret.
+# Set the runner and setup command below if the agent needs them to run your tests.
+name: Turnstile fix
+on:
+  repository_dispatch:
+    types: [known-broken-fix]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check model credential is available
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add ANTHROPIC_API_KEY to the repository's Actions secrets."
+            exit 1
+          fi
+  fix:
+    if: github.event_name == 'repository_dispatch'
+    uses: withturnstile/agentic-mq-fix/.github/workflows/fix.yml@d97debcbb22e49f7251a135d7b2ce00daf1e6a17
+    with:
+      node-version: "22"
+    secrets:
+      anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
