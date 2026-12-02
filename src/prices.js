@@ -11,7 +11,7 @@ const TABLE = {
   C3: 80,
   D1: 4700,
   D2: 135,
-  D3: 8200,
+  D3: 8400,
 };
 
 export function priceOf(sku) {
