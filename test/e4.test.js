@@ -1,3 +1,4 @@
+// Price-list checks, kept in sync with the printed catalog.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { dollars, label } from "../src/catalog.js";
